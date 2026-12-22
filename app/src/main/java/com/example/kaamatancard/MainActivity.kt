@@ -1,6 +1,8 @@
 package com.example.kaamatancard
 
 import android.os.Bundle
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -60,6 +62,22 @@ fun KaamatanCardApp() {
 
     val currentCard = greetingCards[currentStep - 1]
 
+    val context = LocalContext.current
+
+    val shareGreeting = {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, currentCard.greetingText)
+        }
+
+        val shareIntent = Intent.createChooser(
+            sendIntent,
+            "Share Kaamatan Greeting"
+        )
+
+        context.startActivity(shareIntent)
+    }
+
     // Layout alignment: 1 image, 1 text, and 2 buttons[cite: 1]
     Column(
         modifier = Modifier
@@ -110,6 +128,12 @@ fun KaamatanCardApp() {
             }) {
                 Text("Next")
             }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(onClick = shareGreeting) {
+            Text("Share")
         }
     }
 }

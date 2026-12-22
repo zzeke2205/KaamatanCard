@@ -132,6 +132,13 @@ fun KaamatanCardApp() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        Text(
+            text = "$currentStep of ${greetingCards.size}",
+            fontSize = 14.sp
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         Button(onClick = shareGreeting) {
             Text("Share")
         }
